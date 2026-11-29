@@ -13,13 +13,14 @@ rails:
     OIDC_CLIENT_ID: "3a9qjOwAWPC0DnFPMkAojO6ymMAQU6J5abD4ogcuXsqVkSWb0BfXf2hThmjcIqx9"
     OIDC_REDIRECT_URI: "https://sure.home.lungoo.de/auth/openid_connect/callback"
     OIDC_BUTTON_LABEL: "Sign in with Authelia"
-    # OPENAI_URI_BASE: "http://llama-cpu.llm.svc.cluster.local:8080/v1"
-    # OPENAI_MODEL: "ministral-3-8b"
+    OPENAI_URI_BASE: "http://llama-cpu.llm.svc.cluster.local:8080/v1"
+    OPENAI_MODEL: "ministral-3-8b"
     LLM_CONTEXT_WINDOW: "8192"
     ASSISTANT_TYPE: "mcp_only"
     # CPU inference is slow; the 60s default would time out categorization batches
-    OPENAI_REQUEST_TIMEOUT: "600"
+    OPENAI_REQUEST_TIMEOUT: "1200"
     OPENAI_SUPPORTS_PDF_PROCESSING: "true"
+    AI_HEALTH_PROBE_TIMEOUT: "120"
     ACTIVE_STORAGE_SERVICE: "generic_s3"
     GENERIC_S3_ENDPOINT: "https://s3.home.lungoo.de"
     GENERIC_S3_BUCKET: "sure"
@@ -51,11 +52,11 @@ rails:
         secretKeyRef:
           name: sure-app-secret
           key: GENERIC_S3_SECRET_ACCESS_KEY
-    # - name: OPENAI_ACCESS_TOKEN
-    #   valueFrom:
-    #     secretKeyRef:
-    #       name: llama-cpu-api-key
-    #       key: api-key
+    - name: OPENAI_ACCESS_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: llama-cpu-api-key
+          key: api-key
 
 cnpg:
   enabled: false
