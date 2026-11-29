@@ -68,7 +68,7 @@ spec:
               echo "0.0.0.0/0 -> 10.0.50.1 applied successfuly"
       containers:
         - name: radarr-uhd
-          image: radarr-uhd
+          image: ghcr.io/linuxserver/radarr
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
