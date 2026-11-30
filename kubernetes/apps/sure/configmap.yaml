@@ -5,12 +5,15 @@ metadata:
   name: sure-initializers
 data:
   zz_yahoo_user_agent.rb: |
+    # Yahoo rejects some of Sure's rotated browser user-agents with 429
+    # (we-promise/sure#4103, #4352). Use one fixed, accepted user-agent.
     Rails.application.config.to_prepare do
-      Provider::YahooFinance.class_eval do
-        private
-
-        def random_user_agent
-          ENV.fetch("YAHOO_FINANCE_USER_AGENT", "Mozilla/5.0")
+      klass = "Provider::YahooFinance".safe_constantize
+      if klass&.private_method_defined?(:random_user_agent)
+        klass.class_eval do
+          private def random_user_agent = ENV.fetch("YAHOO_FINANCE_USER_AGENT", "Mozilla/5.0")
         end
+      else
+        Rails.logger.warn("[sure-patch] Provider::YahooFinance#random_user_agent missing; Yahoo UA patch inactive")
       end
     end
