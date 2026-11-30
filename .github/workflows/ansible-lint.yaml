@@ -49,7 +49,7 @@ jobs:
     name: Validate ${{ matrix.ansible-file }}
     needs: changed-ansible-files
     container:
-      image: pipelinecomponents/ansible-lint:0.79.55@sha256:49cdd02df48d94f81de3be27ef3cb540108afc0144eb3dfe6fd82e8643c668eb
+      image: pipelinecomponents/ansible-lint:0.79.60@sha256:449cb4156796760b59b0f54e5f2a5021201ba08f5affb52ce8bf160c2a86a64c
     strategy:
       matrix:
         ansible-file: ${{ fromJSON(needs.changed-ansible-files.outputs.ansible-files_matrix) }}
