@@ -9,7 +9,7 @@ helmCharts:
     repo: https://we-promise.github.io/sure
     skipTests: true
     valuesFile: values.yaml
-    version: 0.7.6
+    version: 2026.11.30
 
 images:
   - name: ghcr.io/valkey-io/valkey
