@@ -10,7 +10,7 @@ images:
   - name: ghcr.io/linuxserver/prowlarr
     newTag: 3.1.0.5799-ls171@sha256:5411875d60114c4cedeb0a681b531da790b22e1901d7b15563a742dccea6e628
   - name: ghcr.io/linuxserver/radarr
-    newTag: 7.0.3.10918-ls329@sha256:77dff080a4596fc5d13ed3af0753aa34747d7b600b8d7b831b6f5bb9e1cbeb9b
+    newTag: 7.0.3.10918-ls330@sha256:aadd795db4c32fd8a94afce373491d37e8030a1c876b845b5eb37f18e79b9bda
   - name: ghcr.io/linuxserver/sonarr
     newTag: 4.0.20.3014-ls329@sha256:44b06045a98bc1f237b9ffefc4b28dab64cb29305e4a2a94875ae93b5224e4cc
   - name: docker.io/pcjones/umlautadaptarr
