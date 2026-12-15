@@ -13,6 +13,8 @@ ingressRoute:
     entryPoints:
       - websecure
     middlewares:
+      - name: secure-headers
+        namespace: traefik-middlewares
       - name: forwardauth
         namespace: authelia
     tls:
@@ -76,7 +78,6 @@ ports:
       tls:
         enabled: true
       middlewares:
-        - traefik-external-securityheaders
         - crowdsec-bouncer
     proxyProtocol:
       trustedIPs:

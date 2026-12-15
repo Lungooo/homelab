@@ -38,6 +38,8 @@ spec:
     - match: Host(`garage.home.lungoo.de`)
       kind: Rule
       middlewares:
+        - name: secure-headers
+          namespace: traefik-middlewares
         - name: forwardauth
           namespace: authelia
       services:
@@ -82,6 +84,9 @@ spec:
   routes:
     - match: Host(`s3.home.lungoo.de`)
       kind: Rule
+      middlewares:
+        - name: secure-headers
+          namespace: traefik-middlewares
       services:
         - name: garage-s3-service
           port: 3900

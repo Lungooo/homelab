@@ -37,6 +37,9 @@ spec:
   routes:
     - match: Host(`forgejo.home.lungoo.de`)
       kind: Rule
+      middlewares:
+        - name: secure-headers
+          namespace: traefik-middlewares
       services:
         - name: forgejo-service
           port: 3000

@@ -11,6 +11,8 @@ spec:
     - match: Host(`sabnzbd.home.lungoo.de`)
       kind: Rule
       middlewares:
+        - name: secure-headers
+          namespace: traefik-middlewares
         - name: forwardauth
           namespace: authelia
       services:
@@ -29,6 +31,8 @@ spec:
     - match: Host(`prowlarr.home.lungoo.de`)
       kind: Rule
       middlewares:
+        - name: secure-headers
+          namespace: traefik-middlewares
         - name: forwardauth
           namespace: authelia
       services:
@@ -47,6 +51,8 @@ spec:
     - match: Host(`radarr.home.lungoo.de`)
       kind: Rule
       middlewares:
+        - name: secure-headers
+          namespace: traefik-middlewares
         - name: forwardauth
           namespace: authelia
       services:
@@ -65,6 +71,8 @@ spec:
     - match: Host(`sonarr.home.lungoo.de`)
       kind: Rule
       middlewares:
+        - name: secure-headers
+          namespace: traefik-middlewares
         - name: forwardauth
           namespace: authelia
       services:
@@ -83,6 +91,8 @@ spec:
     - match: Host(`mediathekarr.home.lungoo.de`)
       kind: Rule
       middlewares:
+        - name: secure-headers
+          namespace: traefik-middlewares
         - name: forwardauth
           namespace: authelia
       services:

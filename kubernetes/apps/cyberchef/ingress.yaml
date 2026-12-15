@@ -10,6 +10,9 @@ spec:
   routes:
     - match: Host(`cyberchef.home.lungoo.de`)
       kind: Rule
+      middlewares:
+        - name: secure-headers
+          namespace: traefik-middlewares
       services:
         - name: cyberchef-service
           port: 8080

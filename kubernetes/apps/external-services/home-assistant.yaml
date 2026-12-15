@@ -37,6 +37,9 @@ spec:
   routes:
     - match: Host(`home-assistant.home.lungoo.de`)
       kind: Rule
+      middlewares:
+        - name: secure-headers-media
+          namespace: traefik-middlewares
       services:
         - name: home-assistant-service
           port: 8123
@@ -79,6 +82,9 @@ spec:
   routes:
     - match: Host(`music-assistant.home.lungoo.de`)
       kind: Rule
+      middlewares:
+        - name: secure-headers
+          namespace: traefik-middlewares
       services:
         - name: music-assistant-service
           port: 8095

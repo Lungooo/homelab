@@ -44,6 +44,9 @@ spec:
   routes:
     - match: Host(`pbs.home.lungoo.de`)
       kind: Rule
+      middlewares:
+        - name: secure-headers
+          namespace: traefik-middlewares
       services:
         - name: pbs-service
           port: 8007

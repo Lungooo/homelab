@@ -10,6 +10,9 @@ spec:
   routes:
     - match: Host(`auth.home.lungoo.de`)
       kind: Rule
+      middlewares:
+        - name: hsts-only
+          namespace: traefik-middlewares
       services:
         - name: authelia
           port: 80
@@ -25,6 +28,9 @@ spec:
   routes:
     - match: Host(`auth.lungoo.dev`)
       kind: Rule
+      middlewares:
+        - name: hsts-only
+          namespace: traefik-middlewares
       services:
         - name: authelia
           port: 80
