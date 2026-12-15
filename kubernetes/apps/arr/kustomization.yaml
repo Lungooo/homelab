@@ -6,7 +6,7 @@ images:
   - name: ghcr.io/linuxserver/sabnzbd
     newTag: 5.2.0-ls287@sha256:cdbf9cd78f076f619610afe6b426c8a56951d5f7d1a91a74aad9c4330ec9ac77
   - name: public.ecr.aws/docker/library/busybox
-    newTag: 1.38.0@sha256:f97baa533a26513c453a362be331a43eb60214302f449c16571b23cea141dce4
+    newTag: 1.38.0@sha256:60b3536cdae28c42a469bc8291dbedbf721fee7507b4ddb0f6e1b8a79e88e339
   - name: ghcr.io/linuxserver/prowlarr
     newTag: 3.1.0.5799-ls172@sha256:425932f2e287921add8ce5378730de5120e4375f697006d948f1cd6abc209f67
   - name: ghcr.io/linuxserver/radarr
