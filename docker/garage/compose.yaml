@@ -9,15 +9,4 @@ services:
       - /volume1/s3-data:/var/lib/garage/data
     ports:
       - 10.0.20.10:3900:3900
-
-  webui:
-    image: khairul169/garage-webui:1.1.0@sha256:17c793551873155065bf9a022dabcde874de808a1f26e648d4b82e168806439c
-    container_name: garage-webui
-    restart: unless-stopped
-    volumes:
-      - ./garage.toml:/etc/garage.toml:ro
-    ports:
-      - 10.0.20.10:3909:3909
-    environment:
-      API_BASE_URL: "http://garage:3903"
-      S3_ENDPOINT_URL: "http://garage:3900"
+      - 10.0.20.10:3903:3903
