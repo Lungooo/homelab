@@ -1,0 +1,31 @@
+---
+# Default profile for most apps
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: secure-headers
+spec:
+  headers:
+    browserXssFilter: false # X-XSS-Protection is deprecated
+    contentTypeNosniff: true # X-Content-Type-Options
+    forceSTSHeader: true # HSTS
+    stsSeconds: 63072000
+    stsIncludeSubdomains: true
+    stsPreload: false
+    referrerPolicy: strict-origin-when-cross-origin
+    # Only internal hosts may embed (dashboards, Home Assistant panels)
+    contentSecurityPolicy: "frame-ancestors 'self' https://*.home.lungoo.de"
+    customFrameOptionsValue: SAMEORIGIN
+    customResponseHeaders:
+      Cross-Origin-Opener-Policy: same-origin-allow-popups
+      Cross-Origin-Resource-Policy: same-site
+      # Features not listed (fullscreen, autoplay, clipboard, passkeys, ...) keep their default of self
+      Permissions-Policy: >-
+        accelerometer=(), gyroscope=(), magnetometer=(),
+        camera=(), microphone=(), geolocation=(),
+        display-capture=(), usb=(), serial=(), hid=(), midi=(),
+        payment=(), idle-detection=(), xr-spatial-tracking=()
+      X-Permitted-Cross-Domain-Policies: none
+      X-Robots-Tag: noindex, nofollow
+      Server: "" # prevent version disclosure
+      X-Powered-By: "" # prevent version disclosure

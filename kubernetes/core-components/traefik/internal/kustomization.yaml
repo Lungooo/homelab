@@ -12,5 +12,4 @@ helmCharts:
     version: 42.4.3
 
 resources:
-  - ../base
   - tls-options.yaml

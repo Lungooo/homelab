@@ -1,0 +1,16 @@
+---
+# For apps that send their own CSP/security headers, which Traefik would otherwise overwrite
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: hsts-only
+spec:
+  headers:
+    contentTypeNosniff: true # X-Content-Type-Options
+    forceSTSHeader: true # HSTS
+    stsSeconds: 63072000
+    stsIncludeSubdomains: true
+    stsPreload: false
+    customResponseHeaders:
+      Server: "" # prevent version disclosure
+      X-Powered-By: "" # prevent version disclosure

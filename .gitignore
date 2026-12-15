@@ -5,7 +5,7 @@
 .DS_Store
 
 # kustomize charts
-kubernetes/*/*/charts/
+kubernetes/**/charts/
 
 # build directory
 build/

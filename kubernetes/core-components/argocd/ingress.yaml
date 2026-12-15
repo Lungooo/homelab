@@ -11,6 +11,9 @@ spec:
   routes:
     - match: Host(`argocd.home.lungoo.de`)
       kind: Rule
+      middlewares:
+        - name: hsts-only
+          namespace: traefik-middlewares
       services:
         - name: argocd-server
           port: 80

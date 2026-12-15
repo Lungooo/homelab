@@ -46,6 +46,9 @@ spec:
   routes:
     - match: Host(`pve.home.lungoo.de`)
       kind: Rule
+      middlewares:
+        - name: secure-headers
+          namespace: traefik-middlewares
       services:
         - name: pve-service
           port: 8006

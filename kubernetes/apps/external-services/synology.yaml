@@ -44,6 +44,9 @@ spec:
   routes:
     - match: Host(`synology.home.lungoo.de`)
       kind: Rule
+      middlewares:
+        - name: hsts-only
+          namespace: traefik-middlewares
       services:
         - name: synology-service
           port: 5001
