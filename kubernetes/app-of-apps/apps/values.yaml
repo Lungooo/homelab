@@ -9,6 +9,7 @@ apps:
   - name: external-services
   - name: immich
   - name: jellyfin
+  - name: llm
   - name: mautrix-signal
   - name: mautrix-telegram
   - name: mautrix-whatsapp
@@ -17,4 +18,5 @@ apps:
     namespace: paperless
   - name: semaphore
   - name: seerr
+  - name: sure
   - name: uc-intg-manager
