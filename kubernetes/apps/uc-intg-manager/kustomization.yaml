@@ -4,7 +4,7 @@ kind: Kustomization
 
 images:
   - name: ghcr.io/jackjpowell/uc-intg-manager
-    newTag: v3.4.1@sha256:93b80d382df84061699f9cc9e42c8dd8fc244b2e34405ac456c304f7ee4ec1c2
+    newTag: v3.5.2@sha256:eb5443e5d1528261d20227e252c5bb7574f5f5096fe69c575a59171d11cac0dc
 
 resources:
   - deployment.yaml
