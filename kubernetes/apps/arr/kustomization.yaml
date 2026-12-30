@@ -4,7 +4,7 @@ kind: Kustomization
 
 images:
   - name: ghcr.io/linuxserver/sabnzbd
-    newTag: 5.2.0-ls287@sha256:cdbf9cd78f076f619610afe6b426c8a56951d5f7d1a91a74aad9c4330ec9ac77
+    newTag: 5.2.1-ls290@sha256:4d4ed164011a0f0ba287604e01cd0fb17115060b0c29824c025bcdac0292a11c
   - name: public.ecr.aws/docker/library/busybox
     newTag: 1.38.0@sha256:60b3536cdae28c42a469bc8291dbedbf721fee7507b4ddb0f6e1b8a79e88e339
   - name: ghcr.io/linuxserver/prowlarr
