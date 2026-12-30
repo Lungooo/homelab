@@ -8,7 +8,7 @@ images:
   - name: ghcr.io/valkey-io/valkey
     newTag: 9.2.2@sha256:4f4df4329a2987d49cc51196136f523cbba2f8bd331cca23a7d85ca058e2d28d
   - name: docker.io/gotenberg/gotenberg
-    newTag: 8.40.0@sha256:53073e798c8ef39ea2187e44cb67bab77894ea2509100b94c4fe3b461f7b2996
+    newTag: 9.19.1@sha256:ddb764b02da417ecd8c89189d8898779069052ebda192d3db8645df07aaa072d
   - name: docker.io/apache/tika
     newTag: 3.4.0.0@sha256:9f3e5bb9da4229a971a4839416b3204499f20668ee834fa741a6a7504bbea7bf
 
